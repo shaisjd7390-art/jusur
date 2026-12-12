@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f2f8">
+<title>جسور | جرّب التواصل بطريقة جديدة</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--plum:#66516f;--deep:#403448;--lilac:#eee6f1;--cream:#fbf8f2;--rose:#f4e5e7;--sage:#e7eee7;--gold:#d6b979;--ink:#302a34;--muted:#756d79;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#f7f2f8 0,#fbf8f2 380px);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:960px;margin:auto;padding:18px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:30px 24px;background:linear-gradient(135deg,#66516f,#887493);color:white;box-shadow:0 12px 32px #49385122}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff12}
+.hero:before{width:210px;height:210px;left:-55px;top:-85px}.hero:after{width:130px;height:130px;right:38%;bottom:-90px}
+.hero-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1{font-size:clamp(34px,7vw,54px);margin:0 0 6px;letter-spacing:.5px}
+.hero p{margin:0;line-height:1.9;color:#f4edf6;max-width:550px}
+.hero-art{width:170px;min-width:120px}
+.pill{display:inline-block;border:1px solid #ffffff70;border-radius:30px;padding:6px 12px;font-size:13px;margin-bottom:12px}
+.project-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.info-item{background:#fff;border:1px solid #e8e0e9;border-radius:16px;padding:13px 15px;box-shadow:0 5px 18px #43364b09}
+.info-item span{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.info-item strong{display:block;color:var(--deep);font-size:15px;line-height:1.6}
+@media(max-width:650px){.project-info{grid-template-columns:1fr}.info-item{display:flex;justify-content:space-between;align-items:center;gap:12px}.info-item span{margin:0}.info-item strong{text-align:left}}
+section{background:#fff;border:1px solid #e8e0e9;border-radius:22px;padding:20px;margin:17px 0;box-shadow:0 6px 20px #43364b0a}
+h2{margin:0 0 12px;color:var(--plum);font-size:22px}
+.lead{color:var(--muted);line-height:1.9;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.step{background:#faf7fb;border:1px solid #eee6f1;border-radius:17px;padding:14px;text-align:center;min-height:155px}
+.step .num{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:50%;background:var(--plum);color:white;font-weight:800;margin-bottom:8px}
+.step svg{display:block;margin:0 auto 8px;width:58px;height:48px}
+.step b{display:block;color:var(--deep);margin-bottom:4px}
+.step small{color:var(--muted);line-height:1.6}
+button{border:0;border-radius:13px;padding:12px 17px;background:var(--plum);color:white;font-size:16px;font-weight:700;cursor:pointer}
+button.alt{background:var(--lilac);color:var(--deep)}
+button:disabled{opacity:.45}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+#reader{max-width:520px;margin:14px auto 0}
+.status{background:#f5f0f6;border:1px solid #e8dfea;border-radius:12px;padding:11px;text-align:center;color:var(--deep);line-height:1.6}
+.sentence{min-height:66px;border:2px dashed #d8cbdc;border-radius:15px;background:#fdfbfe;padding:15px;font-size:23px;line-height:1.7;text-align:center;color:var(--deep)}
+.manual{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+.manual button{font-size:14px;padding:10px 13px}
+.example{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0}
+.token{padding:9px 14px;border-radius:12px;background:var(--sage);font-weight:700;color:#405345}
+.arrow{color:var(--gold);font-size:23px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.card{border:1px solid #e7deea;border-radius:16px;padding:12px;text-align:center;background:#fff;break-inside:avoid}
+.word{font-weight:800;font-size:19px;color:var(--plum)}
+.qr{display:flex;justify-content:center;margin:9px auto}
+.card small{color:var(--muted);line-height:1.5}
+.tip{background:#f8f4e9;border-right:4px solid var(--gold);padding:12px 14px;border-radius:12px;line-height:1.8;color:#5b5140}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
+@media(max-width:650px){.hero-inner{align-items:flex-start}.hero-art{width:112px}.steps{grid-template-columns:1fr}.step{min-height:0;display:grid;grid-template-columns:36px 54px 1fr;align-items:center;text-align:right;gap:8px}.step .num{margin:0}.step svg{margin:0}.step b{margin:0}.step small{grid-column:3}}
+@media print{body{background:white}.no-print{display:none!important}.wrap{max-width:none;padding:5px}.hero{background:#66516f!important;print-color-adjust:exact}.cards{grid-template-columns:repeat(3,1fr)}section{box-shadow:none;break-inside:avoid}.card{min-height:165px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div class="hero-inner">
+  <div>
+   <span class="pill">وسيلة تواصل مساعدة</span>
+   <h1>جسور</h1>
+   <p>لأن لكل شخص كلمات يريد إيصالها… يساعدك جسور على اختيار الكلمات، تكوين رسالة، ثم سماعها بصوت واضح.</p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 180 150" role="img" aria-label="رسم توضيحي لبطاقات تواصل وجهاز لوحي">
+   <rect x="8" y="29" width="92" height="105" rx="13" fill="#fff" opacity=".95"/>
+   <rect x="17" y="39" width="74" height="20" rx="6" fill="#eee6f1"/>
+   <rect x="17" y="66" width="34" height="27" rx="7" fill="#e7eee7"/>
+   <rect x="57" y="66" width="34" height="27" rx="7" fill="#f4e5e7"/>
+   <rect x="17" y="100" width="74" height="23" rx="7" fill="#eee6f1"/>
+   <rect x="112" y="13" width="58" height="112" rx="11" fill="#352b3c" />
+   <rect x="117" y="21" width="48" height="92" rx="6" fill="#f9f4fa"/>
+   <path d="M127 46h28M127 57h21M127 68h25" stroke="#66516f" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="141" cy="101" r="5" fill="#d6b979"/>
+   <path d="M96 16q12-14 24 0" fill="none" stroke="#e7d5a8" stroke-width="3" stroke-linecap="round"/>
+   <path d="M105 7q12-13 24 0" fill="none" stroke="#e7d5a8" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+ </div>
+</header>
+
+<section class="project-info" aria-label="بيانات المشروع">
+ <div class="info-item"><span>المدرسة</span><strong>الثانوية الرابعة بأبو عريش – مسارات</strong></div>
+ <div class="info-item"><span>اسم الطالبة</span><strong>شهد جوقي</strong></div>
+ <div class="info-item"><span>اسم الميسّرة</span><strong>أ. عتاب قدري</strong></div>
+</section>
+
+<section>
+ <h2>ما فكرة جسور؟</h2>
+ <p class="lead">جهاز تفاعلي يجمع بين بطاقات ملموسة وصفحة إلكترونية ناطقة. يختار المستخدم البطاقات التي تعبّر عنه، ويمسح رمز QR الخاص بكل بطاقة باستخدام الآيباد، فتُضاف الكلمات إلى جملته، ثم يستطيع تشغيل القراءة الصوتية باللغة العربية.</p>
+</section>
+
+<section>
+ <h2>كيف تجرّب جسور؟</h2>
+ <p class="lead">اتبعي الخطوات بالترتيب لتكوين أول رسالة لك:</p>
+ <div class="steps">
+  <div class="step"><span class="num">١</span>
+   <svg viewBox="0 0 70 55"><rect x="5" y="7" width="60" height="42" rx="7" fill="#eee6f1" stroke="#887493" stroke-width="2"/><rect x="12" y="14" width="18" height="25" rx="3" fill="#fff"/><rect x="35" y="14" width="23" height="25" rx="3" fill="#fff"/><path d="M17 19h8M17 24h8M40 19h13M40 24h13" stroke="#66516f" stroke-width="2"/></svg>
+   <div><b>اختاري بطاقة</b><small>اختاري الكلمة التي تريدين إضافتها إلى رسالتك.</small></div>
+  </div>
+  <div class="step"><span class="num">٢</span>
+   <svg viewBox="0 0 70 55"><rect x="20" y="3" width="30" height="49" rx="6" fill="#66516f"/><rect x="24" y="8" width="22" height="37" rx="3" fill="#fff"/><path d="M29 15h12v12H29zM29 32h4v4h-4zM37 32h4v4h-4z" fill="#887493"/><path d="M5 17l9 9M5 35l9-9M56 17l9 9M56 35l9-9" stroke="#d6b979" stroke-width="2.5" stroke-linecap="round"/></svg>
+   <div><b>امسحي الرمز</b><small>وجّهي كاميرا الآيباد إلى رمز QR على البطاقة.</small></div>
+  </div>
+  <div class="step"><span class="num">٣</span>
+   <svg viewBox="0 0 70 55"><path d="M9 12h52v31H9z" rx="7" fill="#e7eee7" stroke="#78917d" stroke-width="2"/><path d="M18 23h34M18 31h25" stroke="#536d58" stroke-width="3" stroke-linecap="round"/><path d="M49 5q11-7 16 4M53 11q7-3 10 3" fill="none" stroke="#d6b979" stroke-width="2.5" stroke-linecap="round"/></svg>
+   <div><b>كوّني واسمعي</b><small>كرري المسح، ثم اضغطي «اقرأ رسالتي».</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="no-print">
+ <h2>جرّبي الماسح الآن</h2>
+ <p class="lead">شغّلي الكاميرا وامسحي رموز البطاقات الموجودة أسفل الصفحة. امسحي كل بطاقة مرة واحدة وبالترتيب الذي تريدينه.</p>
+ <div class="actions"><button id="start">تشغيل الكاميرا</button><button id="stop" class="alt" disabled>إيقاف الكاميرا</button></div>
+ <div id="reader"></div>
+ <div id="status" class="status" aria-live="polite">الكاميرا متوقفة. يمكنك تجربة اختيار الكلمات يدويًا إذا لم تتوفر الكاميرا.</div>
+</section>
+
+<section>
+ <h2>رسالتي</h2>
+ <div id="sentence" class="sentence">ستظهر كلماتك هنا…</div>
+ <div class="actions">
+  <button id="speak">اقرأ رسالتي 🔊</button>
+  <button id="undo" class="alt">تراجع</button>
+  <button id="clear" class="alt">مسح الرسالة</button>
+ </div>
+ <div class="tip">مثال: «أنا» + «أحتاج» + «مساعدة» ← «أنا أحتاج مساعدة».</div>
+</section>
+
+<section class="no-print">
+ <h2>تجربة سريعة دون كاميرا</h2>
+ <p class="lead">اضغطي الكلمات التالية لتجربة تكوين الجملة والصوت مباشرة.</p>
+ <div id="manual" class="manual"></div>
+</section>
+
+<section id="printcards">
+ <h2>بطاقات جسور ورموز QR</h2>
+ <p class="lead no-print">يمكن طباعة هذه البطاقات وقصّها ثم تثبيتها على المجسم. لكل بطاقة رمز خاص يضيف كلمتها عند مسحه.</p>
+ <div class="cards" id="cards"></div>
+ <div class="actions no-print"><button class="alt" onclick="window.print()">طباعة البطاقات</button></div>
+</section>
+<footer>جسور — نموذج تجريبي تعليمي للتواصل المساند</footer>
+</div>
+<script>
+const words=["أنا","أمي","المعلمة","صديقي","سعيدة","حزينة","متعبة","خائفة","أحتاج","مساعدة","راحة","ماء","استمعي إلي","انتظري قليلًا","شكرًا","أريد التوقف"];
+const chosen=[];
+const sentence=document.getElementById('sentence'), statusBox=document.getElementById('status');
+function render(){sentence.textContent=chosen.length?chosen.join(' '):'ستظهر كلماتك هنا…'}
+function addWord(word){if(!words.includes(word)){statusBox.textContent='هذا الرمز غير موجود ضمن بطاقات جسور.';return;}chosen.push(word);render();statusBox.textContent='تمت إضافة «'+word+'» إلى رسالتك.';}
+function scanResult(text){if(text.startsWith('JUSUR:'))addWord(text.slice(6));else statusBox.textContent='هذا الرمز ليس من بطاقات جسور.';}
+let scanner=null,running=false;
+document.getElementById('start').onclick=async()=>{
+ if(!window.Html5Qrcode){statusBox.textContent='تعذّر تحميل قارئ QR. تحققي من اتصال الإنترنت.';return;}
+ try{if(!scanner)scanner=new Html5Qrcode('reader');
+ await scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:220,height:220}},scanResult,()=>{});
+ running=true;document.getElementById('start').disabled=true;document.getElementById('stop').disabled=false;statusBox.textContent='الكاميرا تعمل. وجّهيها نحو رمز البطاقة.';}
+ catch(e){statusBox.textContent='لم تعمل الكاميرا. افتحي الصفحة عبر رابط HTTPS واسمحي للمتصفح باستخدام الكاميرا.';}
+};
+document.getElementById('stop').onclick=async()=>{if(scanner&&running){await scanner.stop();running=false;}document.getElementById('start').disabled=false;document.getElementById('stop').disabled=true;statusBox.textContent='تم إيقاف الكاميرا.';};
+document.getElementById('speak').onclick=()=>{
+ if(!chosen.length){statusBox.textContent='اختاري كلمة واحدة على الأقل أولًا.';return;}
+ if(!('speechSynthesis'in window)){statusBox.textContent='النطق غير مدعوم في هذا المتصفح.';return;}
+ const u=new SpeechSynthesisUtterance(chosen.join(' '));u.lang='ar-SA';u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u);
+};
+document.getElementById('undo').onclick=()=>{chosen.pop();render();};
+document.getElementById('clear').onclick=()=>{chosen.length=0;render();statusBox.textContent='تم مسح الرسالة.';};
+const manual=document.getElementById('manual'),cards=document.getElementById('cards');
+words.forEach(word=>{
+ const b=document.createElement('button');b.className='alt';b.textContent=word;b.onclick=()=>addWord(word);manual.appendChild(b);
+ const c=document.createElement('div');c.className='card';
+ const w=document.createElement('div');w.className='word';w.textContent=word;c.appendChild(w);
+ const q=document.createElement('div');q.className='qr';c.appendChild(q);
+ const note=document.createElement('small');note.textContent='امسحي الرمز لإضافة الكلمة';c.appendChild(note);cards.appendChild(c);
+ if(window.QRCode)new QRCode(q,{text:'JUSUR:'+word,width:112,height:112,correctLevel:QRCode.CorrectLevel.M});
+});
+</script>
+</body>
+</html>
